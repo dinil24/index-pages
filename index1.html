@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Login UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-card: #1e1e1e;
+      --text-light: #ffffff;
+      --text-muted: #8a8a8a;
+      --blue: #007bff;
+      --border: #2a2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle circuit background */
+    body::before, body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(0,123,255,0.08) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(0,123,255,0.06) 0%, transparent 30%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 380px;
+      background: var(--bg-card);
+      padding: 40px 35px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: radial-gradient(circle at 30% 30%, var(--blue), #004bcb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(0,123,255,0.6);
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .subtitle a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: #121212;
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 12px 42px 12px 42px;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 10px rgba(0,123,255,0.25);
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #0059c8;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin: 0 10px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .socials button {
+      flex: 1;
+      background: #121212;
+      border: 1px solid var(--border);
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .socials button:hover {
+      background: #181818;
+      transform: translateY(-2px);
+    }
+
+    .socials img {
+      width: 18px;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 420px) {
+      .container {
+        width: 90%;
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">C</div>
+    <div class="title">Welcome Back</div>
+    <div class="subtitle">Don't have an account yet? <a href="#">Sign up</a></div>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <i>📧</i>
+        <input type="email" id="email" placeholder="email address" required>
+      </div>
+
+      <div class="input-group">
+        <i>🔒</i>
+        <input type="password" id="password" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+
+      <div class="divider">OR</div>
+
+      <div class="socials">
+        <button title="Google"><img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google"></button>
+        <button title="Apple"><img src="https://cdn-icons-png.flaticon.com/512/0/747.png" alt="Apple"></button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value.trim();
+
+      if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        alert('Please enter a valid email ❗');
+        return;
+      }
+      if (pass.length < 4) {
+        alert('Password must be at least 4 characters ⚠️');
+        return;
+      }
+      alert(`Welcome back, ${email}! ✅`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

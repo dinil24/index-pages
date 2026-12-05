@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSave Login</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #0061ff;
+      --gray: #6b7280;
+      --light-gray: #f2f4f7;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f1f3f6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      width: min(1000px, 95%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    /* LEFT SIDE */
+    .left {
+      padding: 60px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--white);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 20px;
+      margin-bottom: 40px;
+      color: #111;
+    }
+
+    .welcome {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #111;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      font-weight: 500;
+      color: var(--gray);
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--white);
+      color: var(--blue);
+      border-bottom: 2px solid var(--blue);
+    }
+
+    /* Input group */
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #004bcb;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 24px 0;
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin: 0 10px;
+    }
+
+    /* Social icons */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .socials button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .socials button:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: var(--gray);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* RIGHT SIDE */
+    .right {
+      background: linear-gradient(135deg, #e0f0ff, #a5c9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .safe-img {
+      width: 65%;
+      max-width: 360px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" alt="logo" width="28" />
+        SmartSave
+      </div>
+
+      <h2 class="welcome">Welcome Back</h2>
+      <p class="subtitle">Please enter your details</p>
+
+      <div class="tabs">
+        <div class="tab active" id="signin-tab">Sign In</div>
+        <div class="tab" id="signup-tab">Signup</div>
+      </div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <i>📧</i>
+          <input type="email" id="email" placeholder="Email Address" required />
+        </div>
+        <button type="submit" class="btn">Continue</button>
+      </form>
+
+      <div class="divider">Or Continue With</div>
+
+      <div class="socials">
+        <button title="Google"><img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" width="20" alt="Google" /></button>
+        <button title="Apple"><img src="https://cdn-icons-png.flaticon.com/512/0/747.png" width="20" alt="Apple" /></button>
+        <button title="Facebook"><img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" width="20" alt="Facebook" /></button>
+      </div>
+
+      <p class="footer-text">
+        Join the millions of smart investors who trust us to manage their finances.
+        Log in to access your personalized dashboard, track your portfolio performance,
+        and make informed investment decisions.
+      </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+      <img src="https://cdn3d.iconscout.com/3d/premium/thumb/safe-box-3d-icon-download-in-png-blend-fbx-gltf-file-formats--bank-money-deposit-savings-security-finance-pack-business-icons-7636759.png" alt="Safe" class="safe-img">
+    </div>
+  </div>
+
+  <script>
+    // Simple tab toggle + validation
+    const signinTab = document.getElementById('signin-tab');
+    const signupTab = document.getElementById('signup-tab');
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+
+    signinTab.onclick = () => toggleTab('signin');
+    signupTab.onclick = () => toggleTab('signup');
+
+    function toggleTab(type){
+      if(type === 'signin'){
+        signinTab.classList.add('active');
+        signupTab.classList.remove('active');
+      } else {
+        signupTab.classList.add('active');
+        signinTab.classList.remove('active');
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      if(!email.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)){
+        alert('Please enter a valid email address ❗');
+        return;
+      }
+      alert(`Welcome back, ${email}! ✅`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>

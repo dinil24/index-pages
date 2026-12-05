@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BonSanté — Connexion</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#eaf6ec;              /* pale green page */
+      --card:#ffffff;
+      --accent:#2aa86a;         /* green accent */
+      --muted:#9aa3a2;
+      --radius:28px;
+      --card-padding:44px;
+      --black:#000000;
+      --input-bg:#f3f7f6;
+      --shadow: 0 6px 30px rgba(17,24,22,0.06);
+      --glass-bg: rgba(255,255,255,0.12);
+      --glass-border: rgba(255,255,255,0.15);
+      --text:#111827;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* page-level decorative shapes (subtle) */
+    body::before, body::after{
+      content:"";
+      position:fixed;
+      z-index:0;
+      border-radius:12px;
+      opacity:.08;
+      transform:rotate(6deg);
+      background:linear-gradient(180deg,#dff3e9,#eaf6ec);
+    }
+    body::before{
+      width:480px; height:360px; left:24px; top:36px;
+    }
+    body::after{
+      width:260px; height:160px; right:40px; bottom:48px;
+      transform:rotate(-6deg);
+      opacity:.06;
+    }
+
+    /* center container */
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:36px;
+      box-sizing:border-box;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      width:min(1100px, 96%);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* left form */
+    .left {
+      padding: var(--card-padding);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      min-width:360px;
+    }
+
+    /* header row (logo + language) */
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      font-weight:700;
+      gap:8px;
+      font-size:18px;
+    }
+    .logo span.brand{
+      color:#111;
+    }
+    .logo span.accent{
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    .lang{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:14px;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+    .lang .flag{
+      display:inline-block;
+      width:20px;height:14px;
+      border-radius:2px;
+      overflow:hidden;
+      box-shadow:inset 0 -1px 0 rgba(0,0,0,.08);
+    }
+    .lang .caret{ margin-left:4px; transform:translateY(-1px); }
+
+    .headline{
+      margin-top:6px;
+      font-family: "Playfair Display", serif;
+      font-size:34px;
+      font-weight:700;
+      color:#0f1720;
+    }
+    .sub{
+      font-size:13px;
+      color:var(--muted);
+      max-width:380px;
+      line-height:1.5;
+    }
+
+    /* form inputs */
+    form {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:6px;
+      width:100%;
+      max-width:420px;
+    }
+    .input{
+      background:var(--input-bg);
+      border-radius:12px;
+      padding:14px 16px;
+      border:1px solid rgba(0,0,0,0.03);
+      font-size:15px;
+      color:var(--text);
+      outline:none;
+      transition: box-shadow .15s, transform .08s;
+    }
+    .input:focus{
+      box-shadow:0 4px 18px rgba(33,44,41,0.06);
+      transform:translateY(-1px);
+    }
+
+    .small-link{
+      font-size:13px;
+      color:var(--accent);
+      text-decoration:none;
+      margin-top:2px;
+      width:max-content;
+    }
+
+    .cta{
+      margin-top:12px;
+      background:#0b0b0b;
+      color:white;
+      border:none;
+      padding:14px 20px;
+      border-radius:12px;
+      font-weight:600;
+      cursor:pointer;
+      width:220px;
+      transition:transform .08s, box-shadow .08s;
+    }
+    .cta:active{ transform:translateY(1px); }
+
+    .contact{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:12px;
+    }
+    .contact a{ color:var(--accent); text-decoration:none; display:inline-block; margin-top:6px; }
+
+    .footer{
+      margin-top:auto;
+      font-size:11px;
+      color:rgba(0,0,0,0.35);
+      padding-bottom:6px;
+    }
+
+    /* right image area */
+    .right{
+      position:relative;
+      background-image: url('https://images.unsplash.com/photo-1524594154908-1f3a3e4b3f63?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f1b8b1e8a6bd0c3a5f0a2a9a2f7df3a');
+      background-size:cover;
+      background-position:center;
+      min-height:420px;
+    }
+
+    /* image dark overlay gradient */
+    .right::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.06));
+    }
+
+    /* translucent card on image */
+    .glass{
+      position:absolute;
+      left:48%;
+      top:30%;
+      transform:translate(-50%, -10%);
+      width:58%;
+      max-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      border-radius:14px;
+      padding:22px;
+      color:white;
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 12px 30px rgba(8,10,8,0.16);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .glass .meta{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .spinner{
+      width:26px;height:26px;
+      border-radius:50%;
+      border:3px solid rgba(255,255,255,0.14);
+      border-top-color:rgba(255,255,255,0.9);
+      animation:spin 1.4s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    .glass h3{
+      margin:0;
+      font-size:20px;
+      line-height:1.18;
+      font-weight:700;
+      color: white;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .glass p{
+      margin:10px 0 0;
+      font-size:12.5px;
+      color: rgba(255,255,255,0.92);
+      opacity:0.95;
+      line-height:1.45;
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      .card{ grid-template-columns: 1fr; }
+      .right{ min-height:320px; order: -1; }
+      .glass{
+        left:50%;
+        top:62%;
+        transform: translate(-50%,-50%);
+        width:86%;
+      }
+    }
+    @media (max-width:520px){
+      .headline{ font-size:28px; }
+      .left{ padding:26px; }
+      .glass{ padding:18px; }
+      .cta{ width:100%; }
+    }
+
+    /* a11y focus style */
+    .input:focus, .cta:focus, .small-link:focus, .lang:focus{
+      outline:3px solid rgba(42,168,106,0.14);
+      outline-offset:3px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="card" aria-label="BonSanté connexion">
+      <section class="left" aria-labelledby="login-title">
+        <div class="topbar">
+          <div class="logo" aria-hidden="false">
+            <span class="brand">Bon</span><span class="accent">Santé</span>
+          </div>
+
+          <div class="lang" id="langBtn" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Changer de langue">
+            <span class="flag" aria-hidden="true">
+              <!-- small French flag svg -->
+              <svg width="20" height="14" viewBox="0 0 3 2" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="1" height="2" x="0" fill="#0055A4"/>
+                <rect width="1" height="2" x="1" fill="#fff"/>
+                <rect width="1" height="2" x="2" fill="#EF4135"/>
+              </svg>
+            </span>
+            <span style="font-size:14px;color:var(--muted);">Fr</span>
+            <svg class="caret" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L5 5L9 1" stroke="#6b7280" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="headline" id="login-title">Bonjour!</h1>
+        <div class="sub">Pour vous connecter à votre compte, renseignez votre adresse email ainsi que votre mot de passe.</div>
+
+        <form id="loginForm" novalidate>
+          <label for="email" class="sr-only">Adresse email</label>
+          <input id="email" class="input" type="email" placeholder="Votre adresse email" required autocomplete="email">
+
+          <label for="password" class="sr-only">Mot de passe</label>
+          <input id="password" class="input" type="password" placeholder="Votre mot de passe" required autocomplete="current-password">
+
+          <a href="#" class="small-link" id="forgot">Mot de passe oublié?</a>
+
+          <button type="submit" class="cta" id="submitBtn">Etape suivante</button>
+        </form>
+
+        <div class="contact">
+          N'hésitez pas à nous contacter<br>
+          <a href="mailto:support@bonsante.com">support@bonsante.com</a>
+        </div>
+
+        <div class="footer">All rights reserved Betterlife Technologies 2020</div>
+      </section>
+
+      <aside class="right" aria-hidden="false">
+        <div class="glass" role="region" aria-label="Featured content">
+          <div class="meta">
+            <div class="spinner" aria-hidden="true"></div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.95)">Featured</div>
+          </div>
+          <h3>Precision medicine is the new gold standard for cancer treatment</h3>
+          <p>The resulting interactive report includes updated information about approved or investigational treatments for each patient.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Basic interactions: small language dropdown simulation and form validation
+    (function(){
+      const langBtn = document.getElementById('langBtn');
+      let expanded = false;
+      langBtn.addEventListener('click', toggleLang);
+      langBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLang(); }
+      });
+
+      function toggleLang(){
+        expanded = !expanded;
+        langBtn.setAttribute('aria-expanded', String(expanded));
+        // simple UI feedback - replace with real language logic as needed:
+        if(expanded) {
+          langBtn.querySelector('span[style]').textContent = 'Fr ▾';
+        } else {
+          langBtn.querySelector('span[style]').textContent = 'Fr';
+        }
+      }
+
+      // Form handling
+      const form = document.getElementById('loginForm');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const emailValue = email.value.trim();
+        const passValue = password.value.trim();
+
+        // simple client-side validation
+        if(!emailValue || !validateEmail(emailValue)){
+          showError(email, 'Veuillez renseigner une adresse email valide.');
+          return;
+        }
+        if(!passValue || passValue.length < 4){
+          showError(password, 'Le mot de passe doit contenir au moins 4 caractères.');
+          return;
+        }
+
+        // Simulate next step
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Chargement...';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Etape suivante';
+          alert('Connexion simulée — formulaire soumis avec succès ✅');
+        }, 900);
+      });
+
+      function showError(el, message){
+        el.focus();
+        // small ephemeral tooltip-like error
+        const tip = document.createElement('div');
+        tip.textContent = message;
+        tip.style.position = 'absolute';
+        tip.style.zIndex = 9999;
+        tip.style.background = '#111';
+        tip.style.color = '#fff';
+        tip.style.padding = '8px 10px';
+        tip.style.fontSize = '13px';
+        tip.style.borderRadius = '8px';
+        tip.style.boxShadow = '0 8px 20px rgba(0,0,0,0.18)';
+        document.body.appendChild(tip);
+        const rect = el.getBoundingClientRect();
+        tip.style.left = (rect.left) + 'px';
+        tip.style.top = (rect.bottom + 10) + 'px';
+
+        setTimeout(()=> tip.remove(), 2600);
+      }
+
+      function validateEmail(email){
+        // digit-by-digit style validated (simple regex)
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      }
+    })();
+  </script>
+</body>
+</html>
